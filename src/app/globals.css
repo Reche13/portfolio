@@ -1,33 +1,179 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #ffffff;
+  --paper-2: #f6f6f6;
+  --ink: #111111;
+  --muted: #6b6b6b;
+  --line: #e6e6e6;
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --hairline-plate: #ffffff;
+  --hairline-hi: #111111;
+  --hairline-edge: #8a8a8a;
+  --hairline-mid: #b5b5b5;
+  --hairline-lo: #e4e4e4;
+  --hairline-stroke: 0.9;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--paper);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.topo-field {
+  pointer-events: none;
+  position: absolute;
+  inset-inline: 0;
+  width: 100%;
+}
+
+.topo-field-landing {
+  top: 0;
+  height: 40rem;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 26rem, transparent 36rem);
+  mask-image: linear-gradient(to bottom, #000 0, #000 26rem, transparent 36rem);
+}
+
+.topo-field-contact {
+  inset: 0;
+  height: 100%;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 0%, #000 46%, transparent 78%);
+  mask-image: radial-gradient(ellipse at center, #000 0%, #000 46%, transparent 78%);
+}
+
+.topo-field-footer {
+  inset: 0;
+  height: 100%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 42%, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 42%, #000 100%);
+}
+
+.topo-field-page {
+  top: 0;
+  height: 26rem;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 52%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 52%, transparent 100%);
+}
+
+.topo-veil {
+  pointer-events: none;
+  position: absolute;
+  inset-inline: 0;
+}
+
+.topo-veil-landing {
+  top: 0;
+  height: 40rem;
+  background: linear-gradient(to bottom, transparent 26rem, #ffffff 36rem);
+}
+
+.topo-veil-hero {
+  top: 8%;
+  left: 50%;
+  width: min(46rem, 92vw);
+  height: 78%;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.34) 48%, transparent 74%);
+}
+
+@media (max-width: 639px) {
+  .topo-field-landing,
+  .topo-veil-landing {
+    height: 46rem;
+  }
+
+  .topo-field-landing {
+    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 30rem, transparent 40rem);
+    mask-image: linear-gradient(to bottom, #000 0, #000 30rem, transparent 40rem);
+  }
+
+  .topo-veil-landing {
+    background: linear-gradient(to bottom, transparent 30rem, #ffffff 40rem);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 490;
+  font-stretch: 75%;
+  letter-spacing: -0.01em;
+}
+
+.hero-kicker {
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  letter-spacing: -0.011em;
+  line-height: 1.2;
+}
+
+.hero-name {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 560;
+  font-stretch: 88%;
+  letter-spacing: -0.042em;
+  line-height: 0.86;
+}
+
+.hero-dek {
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: 1.0625rem;
+  font-weight: 400;
+  letter-spacing: -0.011em;
+  line-height: 1.55;
+  text-wrap: balance;
+}
+
+@media (min-width: 640px) {
+  .hero-kicker {
+    font-size: 1.125rem;
+  }
+
+  .hero-dek {
+    font-size: 1.1875rem;
+  }
+}
+
+.font-mono {
+  font-family: var(--font-mono), ui-monospace, monospace;
 }
 
 pre,
 pre * {
   background-color: transparent !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

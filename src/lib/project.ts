@@ -25,16 +25,3 @@ export function getProject(slug: string): ProjectCaseStudy | null {
     content,
   };
 }
-
-export function getAllProjects(): ProjectCaseStudy[] {
-  const files = fs.readdirSync(PROJECTS_DIR);
-
-  return files
-    .filter((f) => f.endsWith(".mdx"))
-    .map((file) => {
-      const slug = file.replace(".mdx", "");
-      const project = getProject(slug);
-      return project!;
-    })
-    .filter(Boolean);
-}

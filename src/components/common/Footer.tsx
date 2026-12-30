@@ -1,52 +1,50 @@
 import { Container } from "@/components/common/Container";
+import { TopoMist } from "@/components/portfolio/TopoMist";
 import { SOCIAL_LINKS } from "@/configs/socials";
-import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip";
-import Link from "next/link";
 import { FOOTER_LINKS } from "@/configs/footer";
+import { SITE } from "@/configs/site";
+import Link from "next/link";
 
 export const Footer = () => {
   return (
-    <div className="w-full mt-28 selection:bg-orange-600 selection:text-zinc-50">
-      <Container>
-        <footer className="py-8">
-          <div className="flex items-center gap-3 justify-center">
-            {SOCIAL_LINKS.map((link) => (
-              <Tooltip key={link.label}>
-                <TooltipTrigger asChild>
-                  <Link
-                    href={link.href}
-                    key={link.label}
-                    className="text-zinc-600 dark:text-zinc-400 hover:text-orange-600"
-                  >
-                    <link.icon className="size-6" />
-                  </Link>
-                </TooltipTrigger>
-                <TooltipContent>
-                  <p className="text-xs font-medium text-zinc-50 dark:text-zinc-900">
-                    {link.label}
-                  </p>
-                </TooltipContent>
-              </Tooltip>
-            ))}
+    <footer className="relative mt-24 overflow-hidden border-t border-line">
+      <TopoMist intensity={0.46} className="topo-field topo-field-footer" />
+      <Container className="relative">
+        <div className="flex flex-col gap-10 py-12 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="font-display text-3xl tracking-tight text-ink">{SITE.name}</p>
+            <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted">
+              {SITE.role} · {SITE.location}
+            </p>
           </div>
 
-          <div className="flex items-center gap-8 justify-center mt-5">
-            {FOOTER_LINKS.map((link, idx) => (
-              <Link
-                key={`footer-link${link.href}-${idx}`}
-                href={link.href}
-                className="text-sm font-medium border-b-2 border-dashed border-transparent hover:border-orange-600 pb-0.5 text-zinc-600 dark:text-zinc-400 hover:text-orange-600 transition-all duration-100"
-              >
-                {link.label}
-              </Link>
-            ))}
+          <div className="flex flex-col gap-6 md:items-end">
+            <div className="flex flex-wrap gap-5">
+              {FOOTER_LINKS.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="text-sm text-muted transition-colors hover:text-ink"
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+            <div className="flex items-center gap-4">
+              {SOCIAL_LINKS.map((link) => (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  className="text-muted transition-colors hover:text-ink"
+                  aria-label={link.label}
+                >
+                  <link.icon className="size-5" />
+                </Link>
+              ))}
+            </div>
           </div>
-
-          <p className="text-center font-medium text-[13px] text-zinc-600 dark:text-zinc-400 mt-12">
-            built with 🔥 by Reché Soares
-          </p>
-        </footer>
+        </div>
       </Container>
-    </div>
+    </footer>
   );
 };

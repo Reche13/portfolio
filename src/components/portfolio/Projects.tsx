@@ -1,16 +1,18 @@
-"use client";
-
 import { Container } from "@/components/common/Container";
-import { SectionHeading } from "@/components/common/SectionHeading";
+import { Reveal } from "@/components/common/Reveal";
 import { ProjectList } from "@/components/projects/ProjectList";
 
 export const Projects = () => {
   return (
-    <Container className="mt-20">
-      <SectionHeading heading="Projects" subHeading="Featured" />
-      <div className="mt-8">
+    <section id="work" className="relative scroll-mt-24 pt-10 pb-20">
+      <Container>
+        <Reveal>
+          <h2 className="mb-8 text-center font-display text-3xl tracking-tight text-ink sm:text-4xl">
+            Featured projects
+          </h2>
+        </Reveal>
         <ProjectList />
-      </div>
-    </Container>
+      </Container>
+    </section>
   );
 };

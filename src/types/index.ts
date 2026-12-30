@@ -1,20 +1,14 @@
 import { TechKey } from "@/configs/tech-regsitry";
-import { SVGProps, JSX } from "react";
 
 export type Project = {
   id: string;
   title: string;
   description: string;
   imageUrl: string;
-  videoUrl: string;
   websiteUrl: string;
   githubUrl: string;
   stack: TechKey[];
-};
-
-export type Tech = {
-  label: string;
-  icon: (props: SVGProps<SVGSVGElement>) => JSX.Element;
+  kind: string;
 };
 
 export type Experience = {
@@ -25,11 +19,9 @@ export type Experience = {
   location: string;
   from: string;
   till: string;
-  stack: Tech[];
+  stack: TechKey[];
   achievements: string[];
 };
-
-// export type ProjectFrontmatter = Omit<Project>;
 
 export type ProjectCaseStudy = {
   slug: string;

@@ -1,22 +1,6 @@
 export const FOOTER_LINKS = [
-  {
-    label: "home",
-    href: "/",
-  },
-  {
-    label: "projects",
-    href: "/projects",
-  },
-  {
-    label: "work experience",
-    href: "/experience",
-  },
-  {
-    label: "blog",
-    href: "/blog",
-  },
-  {
-    label: "llms.txt",
-    href: "/llms.txt",
-  },
+  { label: "Home", href: "/" },
+  { label: "Projects", href: "/projects" },
+  { label: "Experience", href: "/experience" },
+  { label: "Contact", href: "/#contact" },
 ];

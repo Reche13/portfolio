@@ -1,22 +1,20 @@
 import { PageHeading } from "@/components/common/PageHeading";
 import { Container } from "@/components/common/Container";
 import { ExperienceSection } from "@/components/experience/ExperienceSection";
-import { BackgroundGrid } from "@/components/common/BackgroundGrid";
+import { PageWash } from "@/components/common/PageWash";
 
 export default function ExperiencePage() {
   return (
-    <div className="relative w-full bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-50 flex-1 min-h-screen">
-      <BackgroundGrid />
-      <div className="relative px-8 w-fit mx-auto pt-20">
+    <div className="relative w-full flex-1 overflow-hidden bg-paper text-ink">
+      <PageWash />
+      <div className="relative pt-16 sm:pt-20">
         <Container>
           <PageHeading
-            heading="Work Experience"
-            subHeading="My work experiences across different companies and roles"
+            eyebrow="Career"
+            heading="Work experience"
+            subHeading="Product engineering across SaaS, internal tools, and healthcare systems."
           />
-
-          <div className="mt-8 w-full h-px rounded-full bg-zinc-200 dark:bg-zinc-800" />
-
-          <div className="mt-14">
+          <div className="mt-8">
             <ExperienceSection />
           </div>
         </Container>

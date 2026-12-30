@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { jetBrainsMono } from "@/assets/fonts";
-import { ThemeProvider } from "next-themes";
+import { anybody, jetBrainsMono, publicSans } from "@/assets/fonts";
 import ReactLenis from "lenis/react";
-import { Toaster } from "sonner";
+import { SITE } from "@/configs/site";
 
 export const metadata: Metadata = {
-  title: "Reche Soares | Fullstack Developer",
-  description: "Building impactful, scalable apps for the modern web.",
+  title: `${SITE.name} | ${SITE.role}`,
+  description: SITE.summary,
 };
 
 export default function RootLayout({
@@ -16,13 +15,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={`${jetBrainsMono.className} antialiased`}>
-        <ThemeProvider attribute="class" defaultTheme="light">
-          <ReactLenis root />
-          <Toaster position="top-center" />
-          {children}
-        </ThemeProvider>
+    <html lang="en">
+      <body
+        className={`${publicSans.variable} ${anybody.variable} ${jetBrainsMono.variable} ${publicSans.className} antialiased`}
+      >
+        <ReactLenis root />
+        {children}
       </body>
     </html>
   );

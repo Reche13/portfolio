@@ -4,7 +4,7 @@ import { Footer } from "@/components/common/Footer";
 
 export default function SiteLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="w-full min-h-screen flex flex-col bg-zinc-50 dark:bg-zinc-950">
+    <div className="flex min-h-screen w-full flex-col bg-paper text-ink">
       <Header />
       {children}
       <Footer />

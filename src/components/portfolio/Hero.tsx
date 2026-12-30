@@ -1,73 +1,54 @@
 "use client";
 
-import { GolangIcon } from "@/assets/tech-icons/golang";
-import { NextIcon } from "@/assets/tech-icons/next";
-import { PostgreSQLIcon } from "@/assets/tech-icons/postgresql";
-import { ReactIcon } from "@/assets/tech-icons/react";
-import { TypeScriptIcon } from "@/assets/tech-icons/typescript";
 import { Container } from "@/components/common/Container";
-import { TechCapsule } from "../common/TechCapsule";
+import { motion, useReducedMotion } from "motion/react";
+
+const ease = [0.22, 1, 0.36, 1] as const;
 
 export const Hero = () => {
+  const reduceMotion = useReducedMotion();
+
   return (
-    <Container>
-      <div className="w-full pt-20">
-        <h1 className="text-shadow-xs text-3xl font-bold text-zinc-900 dark:text-zinc-50 selection:text-zinc-50 selection:bg-orange-600">
-          Reché Soares
-        </h1>
-        <div className="mt-6 font-medium text-base leading-loose tracking-tight text-zinc-600 dark:text-zinc-400 selection:bg-orange-600 selection:text-zinc-50">
-          <span>I'm a </span>
-          <span className="font-semibold text-orange-600">
-            Full Stack Developer
-          </span>
-          <span>
-            {" "}
-            with{" "}
-            <span className="font-semibold text-zinc-900 dark:text-zinc-50">
-              3.5+ years
+    <section className="relative overflow-hidden pt-16 pb-14 sm:pt-20 sm:pb-16">
+      <div className="topo-veil topo-veil-hero" />
+      <Container className="relative">
+        <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
+          <motion.p
+            initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease }}
+            className="hero-kicker text-orange-600"
+          >
+            Hey, I&apos;m
+          </motion.p>
+
+          <motion.h1
+            initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.05, ease }}
+            className="hero-name mt-3 text-[13.2vw] text-ink sm:mt-4 sm:text-[5.85rem] md:text-[6.5rem]"
+          >
+            Reché Soares
+          </motion.h1>
+
+          <motion.p
+            initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.12, ease }}
+            className="hero-dek mt-5 max-w-[19.5rem] text-ink/70 sm:mt-6 sm:max-w-[36rem]"
+          >
+            <span className="block sm:inline">
+              I&apos;m a full-stack developer
             </span>{" "}
-            of experience building interactive web apps using{" "}
-          </span>
-          <TechCapsule
-            className="translate-y-0.5"
-            label="Golang"
-            icon={GolangIcon}
-            size="sm"
-          />
-          ,{" "}
-          <TechCapsule
-            className="translate-y-0.5"
-            label="TypeScript"
-            icon={TypeScriptIcon}
-            size="sm"
-          />
-          ,{" "}
-          <TechCapsule
-            className="translate-y-0.5"
-            label="PostgreSQL"
-            icon={PostgreSQLIcon}
-            size="sm"
-          />
-          ,{" "}
-          <TechCapsule
-            className="translate-y-0.5"
-            label="React"
-            icon={ReactIcon}
-            size="sm"
-          />
-          , &{" "}
-          <TechCapsule
-            className="translate-y-0.5"
-            label="Next.js"
-            icon={NextIcon}
-            size="sm"
-          />
-          ,{" "}
-          <span>
-            pairing strong backend engineering with clean, intuitive interfaces.
-          </span>
+            <span className="block sm:inline">
+              with 5 years of experience
+            </span>{" "}
+            <span className="block">
+              building software that has to hold up.
+            </span>
+          </motion.p>
         </div>
-      </div>
-    </Container>
+      </Container>
+    </section>
   );
 };

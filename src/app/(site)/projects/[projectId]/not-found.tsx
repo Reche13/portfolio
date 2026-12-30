@@ -1,17 +1,18 @@
-import { BackgroundGrid } from "@/components/common/BackgroundGrid";
 import { Container } from "@/components/common/Container";
-import { AlertTriangle } from "lucide-react";
+import { PageWash } from "@/components/common/PageWash";
 
 export default function ProjectNotFound() {
   return (
-    <div className="relative w-full bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-50 flex-1 min-h-screen">
-      <BackgroundGrid />
-      <div className="relative px-8 w-fit mx-auto pt-20">
+    <div className="relative w-full flex-1 overflow-hidden bg-paper text-ink">
+      <PageWash />
+      <div className="relative pt-24">
         <Container>
-          <div className="mt-10 w-full text-lg font-medium text-zinc-900 dark:text-zinc-50 flex flex-col items-center gap-3">
-            <AlertTriangle />
-            <span>Project Not Found</span>
-          </div>
+          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
+            404
+          </p>
+          <h1 className="mt-3 font-display text-5xl tracking-tight">
+            Project not found
+          </h1>
         </Container>
       </div>
     </div>

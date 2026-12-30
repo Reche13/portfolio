@@ -1,29 +1,40 @@
 import { Container } from "@/components/common/Container";
-import { ThemeSwitcher } from "./ThemeSwitcher";
 import { HEADER_LINKS } from "@/configs/header";
+import { SITE } from "@/configs/site";
 import Link from "next/link";
 
 export const Header = () => {
   return (
-    <div className="sticky top-0 z-30 w-full border-b border-zinc-100 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-950/50 backdrop-blur-md">
+    <div className="sticky top-0 z-30 w-full border-b border-line/70 bg-white/78 backdrop-blur-md">
       <Container>
-        <header className="w-full flex items-center justify-between py-4">
-          <div className="text-zinc-900 dark:text-zinc-50 font-semibold h-8 w-8 bg-orange-600 rounded-full items-center justify-center flex">
-            R
-          </div>
-          <div className="flex items-center gap-8">
-            {HEADER_LINKS.map((link, idx) => (
+        <header className="flex w-full items-center justify-between gap-6 py-4">
+          <Link href="/" className="font-display text-[1.35rem] leading-none tracking-tight text-ink">
+            {SITE.name}
+          </Link>
+
+          <nav className="hidden items-center gap-7 md:flex">
+            {HEADER_LINKS.map((link) => (
               <Link
-                key={`footer-link${link.href}-${idx}`}
+                key={link.href}
                 href={link.href}
-                className="text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:text-orange-600"
+                className="text-[13px] font-medium tracking-wide text-muted transition-colors hover:text-ink"
               >
                 {link.label}
               </Link>
             ))}
-          </div>
-          <ThemeSwitcher />
+          </nav>
         </header>
+        <nav className="flex items-center gap-5 overflow-x-auto pb-3 md:hidden">
+          {HEADER_LINKS.map((link) => (
+            <Link
+              key={`mobile-${link.href}`}
+              href={link.href}
+              className="shrink-0 text-[13px] font-medium tracking-wide text-muted"
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
       </Container>
     </div>
   );

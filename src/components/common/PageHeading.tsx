@@ -1,17 +1,25 @@
 interface Props {
   heading: string;
   subHeading?: string;
+  eyebrow?: string;
 }
 
-export const PageHeading = ({ heading, subHeading }: Props) => {
+export const PageHeading = ({ heading, subHeading, eyebrow }: Props) => {
   return (
-    <div className="selection:bg-orange-600 selection:text-zinc-50 text-center">
-      <h2 className="text-3xl font-semibold text-zinc-900 dark:text-zinc-50">
+    <div>
+      {eyebrow ? (
+        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
+          {eyebrow}
+        </p>
+      ) : null}
+      <h1 className="mt-3 font-display text-5xl tracking-tight text-ink sm:text-6xl">
         {heading}
-      </h2>
-      <p className="text-base font-medium text-zinc-500 dark:text-zinc-500 mt-2">
-        {subHeading}
-      </p>
+      </h1>
+      {subHeading ? (
+        <p className="mt-4 max-w-xl text-base leading-relaxed text-muted">
+          {subHeading}
+        </p>
+      ) : null}
     </div>
   );
 };

@@ -1,111 +1,52 @@
-"use client";
-
-import { ChevronsDownUpIcon } from "@/assets/animated-icons/chevron-down-up";
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from "@/components/ui/collapsible";
-import { motion, AnimatePresence } from "motion/react";
-import { useState } from "react";
-import { TechCapsule } from "../common/TechCapsule";
-import Image from "next/image";
+import { TECH_REGISTRY } from "@/configs/tech-regsitry";
 import { Experience } from "@/types";
+import Image from "next/image";
 
-export const ExperienceCard = ({
-  exp,
-  isOpen = false,
-}: {
-  exp: Experience;
-  isOpen?: boolean;
-}) => {
-  const [open, setOpen] = useState(isOpen);
-
+export const ExperienceCard = ({ exp }: { exp: Experience }) => {
   return (
-    <Collapsible
-      open={open}
-      onOpenChange={setOpen}
-      className="selection:bg-orange-600 selection:text-zinc-50"
-    >
-      <CollapsibleTrigger className="cursor-pointer w-full">
-        <div className="w-full py-1 flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 flex items-center justify-center rounded-md bg-zinc-950 dark:bg-zinc-50">
-              <Image
-                src={exp.logo}
-                alt={exp.id}
-                width={100}
-                height={100}
-                className="w-6 h-6"
-              />
-            </div>
-            <div className="text-left">
-              <span className="text-sm font-semibold text-zinc-900 dark:text-zinc-50">
-                {exp.name}
-              </span>
-              <p className="text-sm font-medium text-zinc-600 dark:text-zinc-400">
-                {exp.position}
-              </p>
-            </div>
+    <article className="grid gap-6 border-t border-line py-10 md:grid-cols-[220px_1fr] md:gap-12">
+      <div>
+        <p className="font-mono text-[12px] text-muted">
+          {exp.from} — {exp.till}
+        </p>
+        <div className="mt-4 flex items-center gap-3">
+          <div className="flex size-10 items-center justify-center overflow-hidden rounded-full border border-line bg-paper-2">
+            <Image
+              src={exp.logo}
+              alt=""
+              width={28}
+              height={28}
+              className="size-6 object-contain"
+            />
           </div>
-
-          <div className="flex items-center gap-4">
-            <div className="text-right">
-              <span className="text-sm font-medium text-zinc-600 dark:text-zinc-400">
-                {exp.from} - {exp.till}
-              </span>
-              <p className="text-sm font-medium text-zinc-600 dark:text-zinc-400">
-                {exp.location}
-              </p>
-            </div>
-            <div className="">
-              <ChevronsDownUpIcon
-                className="size-5 text-zinc-500"
-                open={open}
-              />
-            </div>
+          <div>
+            <h3 className="text-sm font-medium text-ink">{exp.name}</h3>
+            <p className="text-sm text-muted">{exp.location}</p>
           </div>
         </div>
-      </CollapsibleTrigger>
+      </div>
 
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div
-            key="content"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ type: "spring", duration: 0.35, bounce: 0 }}
-            style={{ overflow: "hidden" }}
-          >
-            <CollapsibleContent forceMount className="mt-1">
-              <div className="w-full py-4">
-                <span className="text-sm font-semibold text-zinc-800 dark:text-zinc-200">
-                  Technology & Tools
-                </span>
-                <div className="w-full mt-1 flex gap-2 flex-wrap">
-                  {exp.stack.map((tech, idx) => (
-                    <TechCapsule
-                      key={`${exp.id}-tech-${tech.label}-${idx}`}
-                      size="sm"
-                      label={tech.label}
-                      icon={tech.icon}
-                    />
-                  ))}
-                </div>
-
-                <div className="mt-6">
-                  <ul className="pl-5 list-disc flex flex-col gap-3 text-sm font-normal text-zinc-600 dark:text-zinc-400">
-                    {exp.achievements.map((ach, idx) => (
-                      <li key={`${exp.id}-achievement-${idx}`}>{ach}</li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </CollapsibleContent>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </Collapsible>
+      <div>
+        <h3 className="font-display text-3xl tracking-tight text-ink">
+          {exp.position}
+        </h3>
+        <p className="mt-3 font-mono text-[12px] text-muted">
+          {exp.stack
+            .map((key) => TECH_REGISTRY[key]?.title)
+            .filter(Boolean)
+            .join(" · ")}
+        </p>
+        <ul className="mt-6 flex flex-col gap-3">
+          {exp.achievements.map((achievement) => (
+            <li
+              key={achievement}
+              className="max-w-2xl text-sm leading-relaxed text-ink/80"
+            >
+              {achievement}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </article>
   );
 };
